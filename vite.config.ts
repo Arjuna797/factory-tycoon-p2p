@@ -2,8 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
-// GitHub Pages serves the site from /<repo-name>/. Override with VITE_BASE if the repo is renamed.
-const pagesBase = process.env.VITE_BASE ?? '/factory-tycoon-p2p/';
+// Where the built site lives:
+// - Vercel (sets VERCEL=1 during its build) and most hosts serve it from the root: '/'.
+// - GitHub Pages serves it from /<repo-name>/.
+// VITE_BASE always wins, e.g. if the repo is renamed.
+const pagesBase = process.env.VITE_BASE ?? (process.env.VERCEL ? '/' : '/factory-tycoon-p2p/');
 
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'serve' && !isPreview ? '/' : pagesBase,

@@ -166,7 +166,7 @@ Vite · TypeScript (strict, no `any`) · React 19 · three.js via React Three Fi
 
 Requires **Node.js 20 or newer** (LTS recommended) — download from https://nodejs.org.
 
-**Windows quick start (this folder):** double-click `setup-git.cmd` once (moves the GitHub Pages workflow into `.github/workflows/` and imports the project's commit history from `factory-tycoon-p2p.bundle`), then in a terminal in this folder run `npm install` and `npm run dev`.
+**Quick start:** clone the repo (or use *Code → Download ZIP* on GitHub), open a terminal in the project folder, then run `npm install` followed by `npm run dev`.
 
 ```bash
 npm install
@@ -186,7 +186,9 @@ Teachers can change prices, tolerances, opening stock, number ranges and the cre
 2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml` (lint → tests → build → deploy). The site appears at `https://<your-username>.github.io/factory-tycoon-p2p/`.
 
-Renamed the repo? The workflow sets `VITE_BASE=/<repo-name>/` automatically. The same `dist/` folder can also be hosted free on **Netlify**, **Vercel** or **Cloudflare Pages** (build `npm run build`, output `dist`; set `VITE_BASE=/` when serving from a domain root).
+Renamed the repo? The workflow sets `VITE_BASE=/<repo-name>/` automatically. The same `dist/` folder can also be hosted free on **Netlify** or **Cloudflare Pages** (build `npm run build`, output `dist`; set `VITE_BASE=/` when serving from a domain root).
+
+**Vercel:** import the repo with the Vite preset — no settings needed. The build detects Vercel and serves the game from the root, e.g. https://factory-tycoon-p2p.vercel.app.
 
 ## Developed by
 
