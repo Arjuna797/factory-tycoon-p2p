@@ -5,8 +5,8 @@ import { fileURLToPath, URL } from 'node:url';
 // GitHub Pages serves the site from /<repo-name>/. Override with VITE_BASE if the repo is renamed.
 const pagesBase = process.env.VITE_BASE ?? '/factory-tycoon-p2p/';
 
-export default defineConfig(({ command }) => ({
-  base: command === 'serve' ? '/' : pagesBase,
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'serve' && !isPreview ? '/' : pagesBase,
   plugins: [react()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
