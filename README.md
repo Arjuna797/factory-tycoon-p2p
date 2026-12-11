@@ -164,7 +164,9 @@ Vite · TypeScript (strict, no `any`) · React 19 · three.js via React Three Fi
 
 ## Run locally
 
-Requires **Node.js 20 or newer** (LTS recommended).
+Requires **Node.js 20 or newer** (LTS recommended) — download from https://nodejs.org.
+
+**Windows quick start (this folder):** double-click `setup-git.cmd` once (moves the GitHub Pages workflow into `.github/workflows/` and imports the project's commit history from `factory-tycoon-p2p.bundle`), then in a terminal in this folder run `npm install` and `npm run dev`.
 
 ```bash
 npm install

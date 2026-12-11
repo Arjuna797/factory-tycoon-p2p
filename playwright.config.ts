@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
 const chrome = process.env.PW_CHROME_PATH;
+// Headless CI machines have no GPU: force SwiftShader there. Locally, use the real GPU.
+const softwareGl = !!(process.env.CI || process.env.PW_SOFTWARE_GL);
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -13,7 +15,7 @@ export default defineConfig({
     viewport: { width: 1600, height: 900 },
     launchOptions: {
       executablePath: chrome || undefined,
-      args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+      args: softwareGl ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [],
     },
   },
   webServer: {
