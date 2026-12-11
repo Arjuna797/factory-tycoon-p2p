@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
@@ -8,9 +8,28 @@ import { fileURLToPath, URL } from 'node:url';
 // VITE_BASE always wins, e.g. if the repo is renamed.
 const pagesBase = process.env.VITE_BASE ?? (process.env.VERCEL ? '/' : '/factory-tycoon-p2p/');
 
+// Full public address of the site, used for link previews (LinkedIn, WhatsApp, X…),
+// which need absolute image URLs. SITE_URL always wins.
+function siteUrl(): string {
+  const env = process.env;
+  const withSlash = (u: string) => (u.endsWith('/') ? u : `${u}/`);
+  if (env.SITE_URL) return withSlash(env.SITE_URL);
+  if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}/`;
+  if (env.GITHUB_ACTIONS && env.GITHUB_REPOSITORY) {
+    const [owner = '', repo = ''] = env.GITHUB_REPOSITORY.split('/');
+    return `https://${owner.toLowerCase()}.github.io/${repo}/`;
+  }
+  return 'https://factory-tycoon-p2p.vercel.app/';
+}
+
+const socialMeta = (): Plugin => ({
+  name: 'social-meta',
+  transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', siteUrl()),
+});
+
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'serve' && !isPreview ? '/' : pagesBase,
-  plugins: [react()],
+  plugins: [react(), socialMeta()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
